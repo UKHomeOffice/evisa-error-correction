@@ -44,5 +44,10 @@
     "jest": "^30.5.2",
     "playwright": "1.62.1",
     "playwright-bdd": "^9.2.0"
+  },
+  "resolutions": {
+    "**/@jest/reporters/glob": "^14.0.6",
+    "**/jest-config/glob": "^14.0.6",
+    "**/jest-runtime/glob": "^14.0.6"
   }
 }
