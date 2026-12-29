@@ -1,7 +1,7 @@
 import { DataTable } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
-import { test } from '../fixture/fixtures';
+import { test, type Pages } from '../fixture/fixtures';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
 export const { Given, When, Then } = createBdd(test);
@@ -25,7 +25,9 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecCanYouAccessYourEVisaPage.completeCanYouAccessYourEVisaPage('Yes, I can see an eVisa in my UKVI account');
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeWhatIsTheProblemWithYourEVisaPage('Name', c.CORRECT_NAME);
+      // await completeWhatIsTheProblemWithYourEVisaPage(pages, 'Name', c.CORRECT_NAME);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name', c.CORRECT_NAME);
+
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -40,7 +42,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('Update your UKVI account details');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectSponsorLicenceAndEnter(c.SPONSOR_LICENCE_NUMBER);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Sponsor licence number', c.SPONSOR_LICENCE_NUMBER);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'GWF number', c.GWF_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -54,7 +56,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecCanYouAccessYourEVisaPage.completeCanYouAccessYourEVisaPage('Yes, I can see an eVisa in my UKVI account');
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('Report an error with your eVisa');
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectSponsorLicenceAndEnter(c.SPONSOR_LICENCE_NUMBER);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Sponsor licence number', c.SPONSOR_LICENCE_NUMBER);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'UAN number', c.UAN_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -82,7 +84,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectNameAndEnter(c.CORRECT_NAME);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name', c.CORRECT_NAME);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPageWithRetry(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'UKVI customer number', c.UKVI_CUSTOMER_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -96,7 +98,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('Update your UKVI account details');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectNameAndEnter(c.CORRECT_NAME);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name', c.CORRECT_NAME);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'I do not have a reference number', '');
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -111,7 +113,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectPhotoAndEnter(c.PHOTO_PROBLEM);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Photo', c.PHOTO_PROBLEM);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -126,7 +128,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectShareCodeAndEnter(c.SHARE_CODE);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Share code', c.SHARE_CODE);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -141,7 +143,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectNationalityAndEnter(c.NATIONALITY);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Nationality', c.NATIONALITY);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -156,7 +158,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectFutureSpouseOrCivilPartnerNameAndEnter(c.FULL_NAME);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Future spouse or civil partner name', c.FULL_NAME);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -171,7 +173,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectShipAndPortDetailsAndEnter(c.SHIP_AND_PORT_DETAILS);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Ship and port details', c.SHIP_AND_PORT_DETAILS);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -186,7 +188,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectEmailAddressToSignInAndEnter(c.SIGN_IN_EMAIL);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Email address to sign in to your account', c.SIGN_IN_EMAIL);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -201,7 +203,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectPhoneNumberToSignInAndEnter(c.SIGN_IN_PHONE);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Phone number to sign in to your account', c.SIGN_IN_PHONE);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -216,7 +218,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectWhatYouCanAndCannotDoInUkAndEnter(c.RESTRICTIONS_DETAILS);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'What you can and cannot do in the UK', c.RESTRICTIONS_DETAILS);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -231,7 +233,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectMyProblemIsNotListedAndEnter(c.UNLISTED_PROBLEM);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, "My problem isn't listed", c.UNLISTED_PROBLEM);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -246,7 +248,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectValidFromAndEnter(c.VALID_FROM);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Valid from', c.VALID_FROM);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -261,7 +263,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectValidToAndEnter(c.VALID_TO);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Valid to', c.VALID_TO);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -276,7 +278,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectNameOrPassportNumbersOfAccompanyingAdultAndEnter(c.ONE_ACCOMPANYING_ADULT);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name or passport numbers of accompanying adult', c.ONE_ACCOMPANYING_ADULT);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -291,7 +293,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
       await pages.eecWhatIsTheProblemWithYourEVisaPage.assertPageTitle(await pages.eecWhatIsTheProblemWithYourEVisaPage.expectedPageTitle());
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectNameOrPassportNumbersOfAccompanyingAdultAndEnter(c.TWO_ACCOMPANYING_ADULTS);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name or passport numbers of accompanying adult', c.TWO_ACCOMPANYING_ADULTS);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -342,14 +344,14 @@ When('I choose to navigate to {string} page for EEC', async ({ pages }, pageName
       await pages.eecCanYouAccessYourEVisaPage.completeCanYouAccessYourEVisaPage('Yes, I can see an eVisa in my UKVI account');
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectCheckboxAndEnterTextInto("My problem isn't listed", 'Test problem');
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, "My problem isn't listed", 'Test problem');
       break;
     case 'do you have permission to stay in the uk as a refugee?':
       await pages.eecAreYouCurrentlyInTheUkPage.completeAreYouCurrentlyInTheUkPage(c.YES);
       await pages.eecCanYouAccessYourEVisaPage.completeCanYouAccessYourEVisaPage('Yes, I can see an eVisa in my UKVI account');
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectCheckboxAndEnterTextInto('Name', c.CORRECT_NAME);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name', c.CORRECT_NAME);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'I do not have a reference number', '');
       break;
     case 'how should we contact you about your evisa?':
@@ -357,7 +359,7 @@ When('I choose to navigate to {string} page for EEC', async ({ pages }, pageName
       await pages.eecCanYouAccessYourEVisaPage.completeCanYouAccessYourEVisaPage('Yes, I can see an eVisa in my UKVI account');
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectCheckboxAndEnterTextInto('Name', c.CORRECT_NAME);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name', c.CORRECT_NAME);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'I do not have a reference number', '');
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.NO);
       break;
@@ -366,7 +368,7 @@ When('I choose to navigate to {string} page for EEC', async ({ pages }, pageName
       await pages.eecCanYouAccessYourEVisaPage.completeCanYouAccessYourEVisaPage('Yes, I can see an eVisa in my UKVI account');
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
-      await pages.eecWhatIsTheProblemWithYourEVisaPage.selectCheckboxAndEnterTextInto('Name', c.CORRECT_NAME);
+      await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name', c.CORRECT_NAME);
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'I do not have a reference number', '');
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.NO);
       await pages.eecHowShouldWeContactYouAboutYourEVisaPage.completeHowShouldWeContactYouAboutYourEvisaPage('Email', c.SAS_HOF_EMAIL, '', '', '', '', '');
@@ -396,11 +398,11 @@ When('I enter {string} characters in the Describe the error field on the {string
 });
 
 When('I select {string} checkbox and enter {string} value in {string} field on What is the problem with your eVisa? page for EEC', async ({ pages }, option: string, value: string, _question: string) => {
-  await pages.eecWhatIsTheProblemWithYourEVisaPage.selectCheckboxAndEnterTextInto(option, value);
+  await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, option, value);
 });
 
 When('I select {string} checkbox and enter {string} characters in {string} field on What is the problem with your eVisa? page for EEC', async ({ pages }, option: string, size: string, _question: string) => {
-  await pages.eecWhatIsTheProblemWithYourEVisaPage.selectCheckboxAndEnterTextInto(option, 'a'.repeat(Number(size)));
+  await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, option, 'a'.repeat(Number(size)));
 });
 
 When('I deselect {string} checkbox on What is the problem with your eVisa? page for EEC', async ({ pages }, option: string) => {

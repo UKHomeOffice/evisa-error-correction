@@ -14,7 +14,7 @@
     "test:lint": "eslint . --config ./node_modules/eslint-config-hof/default.js",
     "test:unit": "jest --verbose --testPathPatterns=test/unit",
     "bddgen": "bddgen",
-    "test:e2e": "bddgen && playwright test",
+    "test:e2e:ci": "bddgen && playwright test --grep EecRegression",
     "test:e2e:headed": "bddgen && playwright test --headed",
     "test:e2e:debug": "bddgen && playwright test --debug",
     "test:e2e:report": "playwright show-report"
@@ -35,6 +35,7 @@
     "notifications-node-client": "^8.5.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@cucumber/cucumber": "^13.2.0",
     "@playwright/test": "1.65.1",
     "@types/node": "^26.1.1",

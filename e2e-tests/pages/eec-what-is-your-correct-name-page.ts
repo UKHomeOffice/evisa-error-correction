@@ -16,12 +16,4 @@ export class EecWhatIsYourCorrectNamePage extends BasePage {
     await this.type(this.correctGivenNames, given);
     await this.type(this.correctLastName, last);
   }
-
-  async enterCorrectGivenNames(value: string) {
-    await this.type(this.correctGivenNames, value);
-  }
-
-  async enterCorrectLastName(value: string) {
-    await this.type(this.correctLastName, value);
-  }
 }
