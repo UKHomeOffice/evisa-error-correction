@@ -46,6 +46,9 @@
     "playwright-bdd": "^9.2.0"
   },
   "resolutions": {
-    "axios": "^1.22.0"
+    "axios": "^1.22.0",
+    "**/@jest/reporters/glob": "^14.0.6",
+    "**/jest-config/glob": "^14.0.6",
+    "**/jest-runtime/glob": "^14.0.6"
   }
 }
