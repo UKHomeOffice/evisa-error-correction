@@ -44,5 +44,8 @@
     "jest": "^30.5.2",
     "playwright": "1.62.1",
     "playwright-bdd": "^9.2.0"
+  },
+  "resolutions": {
+    "**/axios": "^1.22.0"
   }
 }
