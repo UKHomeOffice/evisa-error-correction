@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices, type ReporterDescription } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
 import dotenv from 'dotenv';
 
@@ -18,6 +18,21 @@ const testDir = defineBddConfig({
   outputDir: '.features-gen',
 });
 
+const reporters: ReporterDescription[] = [
+  ['list'],
+  ['allure-playwright', {
+    resultsDir: 'allure-results',
+    detail: true,
+    suiteTitle: true,
+  }],
+];
+
+if (process.env.PLAYWRIGHT_JSON_OUTPUT_NAME) {
+  reporters.splice(1, 0, ['json', {
+    outputFile: process.env.PLAYWRIGHT_JSON_OUTPUT_NAME,
+  }]);
+}
+
 export default defineConfig({
   testDir,
   testMatch: '**/*.feature.spec.js',
@@ -29,14 +44,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 1,
-  reporter: [
-    ['list'],
-    ['allure-playwright', {
-      resultsDir: 'allure-results',
-      detail: true,
-      suiteTitle: true,
-    }],
-  ],
+  reporter: reporters,
   use: {
     baseURL,
     viewport: null,

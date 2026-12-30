@@ -42,8 +42,8 @@ SAS_HOF_EMAIL=<approved-test-email-address>
 start a local application server. Without it, the configuration defaults to
 localhost and attempts to start the local development server instead.
 When `PLAYWRIGHT_JSON_OUTPUT_NAME` is set, the Playwright config also enables
-the JSON reporter at that path alongside the line and Allure reporters; the
-nightly Drone cron uses this to validate and summarize its run.
+the JSON reporter at that path alongside the configured list and Allure
+reporters; the nightly Drone cron uses this to validate and summarize its run.
 
 `SAS_HOF_EMAIL` is required by the E2E test constants. Use an approved test
 mailbox, not a real user's address. The root `.gitignore` excludes `.env`; do
