@@ -645,7 +645,7 @@ steps:
         status_write_exit_code=0
         if [ "$bddgen_exit_code" -eq 0 ]; then
           CI=true PLAYWRIGHT_BASE_URL="$base_url" PLAYWRIGHT_JSON_OUTPUT_NAME="$json_output_path" \
-            yarn playwright test --grep EecRegression \
+            yarn playwright test --grep EecRegression --reporter=line,json,allure-playwright \
             > "$run_output_path" 2>&1
           playwright_exit_code=$?
           printf '%s:%s\n' "$DRONE_BUILD_NUMBER" "$playwright_exit_code" > "$exit_code_path" || status_write_exit_code=$?
