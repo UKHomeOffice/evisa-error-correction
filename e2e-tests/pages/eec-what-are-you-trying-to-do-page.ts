@@ -10,10 +10,13 @@ export class EecWhatAreYouTryingToDoPage extends BasePage {
   }
 
   async selectWhatAreYouTryingToDoPageOption(option: string) {
-    await this.selectOption(option);
+    await this.selectCheckboxOrRadioOptionWithText(option);
   }
 
   async completeWhatAreYouTryingToDoPage(option: string) {
-    await this.completeRadio(option, await this.expectedPageTitle());
+		await this.assertPageTitle(await this.expectedPageTitle());
+
+    await this.selectCheckboxOrRadioOptionWithText(option);
+    await this.clickContinueButton();
   }
 }

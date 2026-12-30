@@ -1,3 +1,4 @@
+import { DataTable } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
 import { test } from '../fixture/fixtures';
@@ -17,6 +18,9 @@ When('I answer {string} on the EEC accessibility question {string}', async ({ pa
     case 'are you currently in the uk?':
       await pages.eecAreYouCurrentlyInTheUkPage.completeAreYouCurrentlyInTheUkPage(answer);
       break;
+    case 'have you booked your travel to the uk?':
+      await pages.eecHaveYouBookedYourTravelToTheUkPage.completeHaveYouBookedYourTravelToTheUkPage(answer, '');
+      break;
     case 'can you access your evisa?':
       await pages.eecCanYouAccessYourEVisaPage.completeCanYouAccessYourEVisaPage(answer);
       break;
@@ -32,6 +36,9 @@ When('I answer {string} on the EEC accessibility question {string}', async ({ pa
     case 'are you completing this form on behalf of someone else?':
       await pages.eecAreYouCompletingThisOnBehalfOfSomeoneElsePage.completeAreYouCompletingThisOnBehalfOfSomeoneElsePage(answer);
       break;
+    case 'did you pay for a priority or super priority service?':
+      await pages.eecDidYouPayForAPriorityOrSuperPriorityServicePage.completeDidYouPayForAPriorityOrSuperPriorityServicePage(answer);
+      break;
     default:
       throw new Error(`Unsupported EEC accessibility question: ${question}`);
   }
@@ -45,9 +52,22 @@ When('I select the EEC problem {string}', async ({ pages }, problem: string) => 
   await pages.eecWhatIsTheProblemWithYourEVisaPage.selectProblemAndContinue(problem);
 });
 
+When('I select the following EEC problems', async ({ pages }, problems: DataTable) => {
+  test.setTimeout(180_000);
+  for (const [problem] of problems.raw()) {
+    await pages.eecWhatIsTheProblemWithYourEVisaPage.selectProblem(problem);
+  }
+  await pages.eecWhatIsTheProblemWithYourEVisaPage.clickContinueButton();
+});
+
 When('I enter {string} for the EEC problem {string}', async ({ pages }, value: string, problem: string) => {
   await pages.eecWhatIsTheProblemWithYourEVisaPage.enterProblemDetails(pages, problem, value);
-  await pages.basePage.clickContinue();
+  await pages.basePage.clickContinueButton();
+});
+
+When('I enter the EEC flight number {string} and airport {string}', async ({ pages }, flight: string, airport: string) => {
+  await pages.eecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage.enterFlightAndAirport(flight, airport);
+  await pages.eecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage.clickContinueButton();
 });
 
 When('I complete EEC current eVisa details using {string}', async ({ pages }, referenceType: string) => {
@@ -96,7 +116,7 @@ When('I complete EEC representative details', async ({ pages }) => {
 When('I choose {string} for the number of accompanying adults', async ({ pages }, count: string) => {
   const numberOfAdultsPage = pages.eecHowManyAdultsHaveBeenApprovedToAccompanyAChildPage;
   await numberOfAdultsPage.enterNumberOfAdults(count.split(' ')[0]);
-  await numberOfAdultsPage.clickContinue();
+  await numberOfAdultsPage.clickContinueButton();
 });
 
 When('I enter details for {string} accompanying adult', async ({ pages }, count: string) => {
@@ -109,7 +129,7 @@ When('I enter details for {string} accompanying adult', async ({ pages }, count:
   } else {
     throw new Error(`Unsupported EEC accompanying adult count: ${count}`);
   }
-  await pages.basePage.clickContinue();
+  await pages.basePage.clickContinueButton();
 });
 
 When('I provide more details about the EEC error', async ({ pages }) => {

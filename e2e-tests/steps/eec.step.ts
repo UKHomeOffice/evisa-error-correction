@@ -25,9 +25,7 @@ When('I fill out the answers to EEC form pertaining to {string} happy path test'
       await pages.eecCanYouAccessYourEVisaPage.completeCanYouAccessYourEVisaPage('Yes, I can see an eVisa in my UKVI account');
       await pages.eecWhatAreYouTryingToDoPage.completeWhatAreYouTryingToDoPage('View your eVisa or prove your immigration status');
       await pages.eecBeforeYouReportAnErrorWithYourEVisaPage.completeBeforeYouReportAnErrorWithYourEVisaPage();
-      // await completeWhatIsTheProblemWithYourEVisaPage(pages, 'Name', c.CORRECT_NAME);
       await pages.eecWhatIsTheProblemWithYourEVisaPage.completeProblem(pages, 'Name', c.CORRECT_NAME);
-
       await pages.eecYourCurrentEvisaDetailsPage.completeCurrentEvisaDetailsPage(c.FULL_NAME, c.DOB_1978, c.NATIONALITY, 'BRP number', c.BRP_NUMBER);
       await pages.eecDoYouHavePermissionToStayInTheUkAsARefugeePage.completeDoYouHavePermissionToStayInTheUkAsARefugeePage(c.YES);
       await pages.eecDoYouGetAsylumSupportPage.completeDoYouGetAsylumSupportPage(c.YES);
@@ -319,7 +317,7 @@ When('I select continue to report an error', async ({ pages }) => {
 });
 
 When('I select continue', async ({ pages }) => {
-  await pages.basePage.clickContinue();
+  await pages.basePage.clickContinueButton();
 });
 
 When('I select the back button', async ({ page }) => {

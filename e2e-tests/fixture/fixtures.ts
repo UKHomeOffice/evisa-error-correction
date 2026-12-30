@@ -8,6 +8,7 @@ import { EecCheckYourAnswersPage } from '../pages/eec-check-your-answers-page';
 import { EecDoYouGetAsylumSupportPage } from '../pages/eec-do-you-get-asylum-support-page';
 import { EecDoYouHavePermissionToStayInTheUkAsARefugeePage } from '../pages/eec-do-you-have-permission-to-stay-in-the-uk-as-a-refugee-page';
 import { EecEnterYourTravelDocumentDetailsPage } from '../pages/eec-enter-your-travel-document-details-page';
+import { EecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage } from '../pages/eec-what-is-your-flight-number-and-the-airport-you-will-leave-the-uk-from-page';
 import { EecHaveYouBookedYourTravelToTheUkPage } from '../pages/eec-have-you-booked-your-travel-to-the-uk-page';
 import { EecHowManyAdultsHaveBeenApprovedToAccompanyAChildPage } from '../pages/eec-how-many-adults-have-been-approved-to-accompany-a-child-page';
 import { EecHowShouldWeContactYouAboutYourEVisaPage } from '../pages/eec-how-should-we-contact-you-about-your-evisa-page';
@@ -25,16 +26,17 @@ import { EecWhatIsValidFromPage } from '../pages/eec-what-is-valid-from-page';
 import { EecWhatIsValidToPage } from '../pages/eec-what-is-valid-to-page';
 import { EecWhatIsWrongWithYourPhotoPage } from '../pages/eec-what-is-wrong-with-your-photo-page';
 import { EecWhatIsYourCorrectNamePage } from '../pages/eec-what-is-your-correct-name-page';
-import { EecWhatIsYourCorrectNationality } from '../pages/eec-what-is-your-correct-nationality-page';
+import { EecWhatIsYourCorrectNationality as EecWhatIsYourCorrectNationalityPage } from '../pages/eec-what-is-your-correct-nationality-page';
 import { EecWhatIsYourDateOfBirthPage } from '../pages/eec-what-is-your-date-of-birth-page';
-import { EecWhatIsYourFutureSpouseOrCivilPartnerName } from '../pages/eec-what-is-your-future-spouse-or-civil-partner-name-page';
+import { EecWhatIsYourFutureSpouseOrCivilPartnerName as EecWhatIsYourFutureSpouseOrCivilPartnerNamePage } from '../pages/eec-what-is-your-future-spouse-or-civil-partner-name-page';
 import { EecWhatIsYourNationalInsuranceNumberPage } from '../pages/eec-what-is-your-national-insurance-number-page';
 import { EecWhatIsYourPhoneNumberToSignInToYourAccountPage } from '../pages/eec-what-is-your-phone-number-to-sign-in-to-your-account-page';
 import { EecWhatIsYourShareCodePage } from '../pages/eec-what-is-your-share-code-page';
-import { EecWhatIsYourSponsorLicenceNumber } from '../pages/eec-what-is-your-sponsor-licence-number-page';
+import { EecWhatIsYourSponsorLicenceNumber as EecWhatIsYourSponsorLicenceNumberPage } from '../pages/eec-what-is-your-sponsor-licence-number-page';
 import { EecWhatIsYourStatusPage } from '../pages/eec-what-is-your-status-page';
 import { EecWhatYouCanAndCannotDoInUkPage } from '../pages/eec-what-you-can-and-cannot-do-in-uk-page';
 import { EecYourCurrentEvisaDetailsPage } from '../pages/eec-your-current-evisa-details-page';
+import { EecDidYouPayForAPriorityOrSuperPriorityServicePage } from '../pages/eec-did-you-pay-for-a-priority-or-super-priority-service-page';
 
 const pageClasses = {
   basePage: BasePage,
@@ -46,6 +48,7 @@ const pageClasses = {
   eecDoYouGetAsylumSupportPage: EecDoYouGetAsylumSupportPage,
   eecDoYouHavePermissionToStayInTheUkAsARefugeePage: EecDoYouHavePermissionToStayInTheUkAsARefugeePage,
   eecEnterYourTravelDocumentDetailsPage: EecEnterYourTravelDocumentDetailsPage,
+  eecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage: EecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage,
   eecHaveYouBookedYourTravelToTheUkPage: EecHaveYouBookedYourTravelToTheUkPage,
   eecHowManyAdultsHaveBeenApprovedToAccompanyAChildPage: EecHowManyAdultsHaveBeenApprovedToAccompanyAChildPage,
   eecHowShouldWeContactYouAboutYourEVisaPage: EecHowShouldWeContactYouAboutYourEVisaPage,
@@ -55,6 +58,7 @@ const pageClasses = {
   eecShipAndPortDetailsPage: EecShipAndPortDetailsPage,
   eecTwoAdultsHaveBeenApprovedToAccompanyAChildPage: EecTwoAdultsHaveBeenApprovedToAccompanyAChildPage,
   eecWhatAreYouTryingToDoPage: EecWhatAreYouTryingToDoPage,
+  eecDidYouPayForAPriorityOrSuperPriorityServicePage: EecDidYouPayForAPriorityOrSuperPriorityServicePage,
   eecWhatAreYourDetailsPage: EecWhatAreYourDetailsPage,
   eecWhatIsTheEmailAddressToSignInToYourAccountPage: EecWhatIsTheEmailAddressToSignInToYourAccountPage,
   eecWhatIsTheNameOrPassportNumbersOfAccompanyingAdultPage: EecWhatIsTheNameOrPassportNumbersOfAccompanyingAdultPage,
@@ -63,13 +67,13 @@ const pageClasses = {
   eecWhatIsValidToPage: EecWhatIsValidToPage,
   eecWhatIsWrongWithYourPhotoPage: EecWhatIsWrongWithYourPhotoPage,
   eecWhatIsYourCorrectNamePage: EecWhatIsYourCorrectNamePage,
-  eecWhatIsYourCorrectNationality: EecWhatIsYourCorrectNationality,
+  eecWhatIsYourCorrectNationalityPage: EecWhatIsYourCorrectNationalityPage,
   eecWhatIsYourDateOfBirthPage: EecWhatIsYourDateOfBirthPage,
-  eecWhatIsYourFutureSpouseOrCivilPartnerName: EecWhatIsYourFutureSpouseOrCivilPartnerName,
+  eecWhatIsYourFutureSpouseOrCivilPartnerNamePage: EecWhatIsYourFutureSpouseOrCivilPartnerNamePage,
   eecWhatIsYourNationalInsuranceNumberPage: EecWhatIsYourNationalInsuranceNumberPage,
   eecWhatIsYourPhoneNumberToSignInToYourAccountPage: EecWhatIsYourPhoneNumberToSignInToYourAccountPage,
   eecWhatIsYourShareCodePage: EecWhatIsYourShareCodePage,
-  eecWhatIsYourSponsorLicenceNumber: EecWhatIsYourSponsorLicenceNumber,
+  eecWhatIsYourSponsorLicenceNumberPage: EecWhatIsYourSponsorLicenceNumberPage,
   eecWhatIsYourStatusPage: EecWhatIsYourStatusPage,
   eecWhatYouCanAndCannotDoInUkPage: EecWhatYouCanAndCannotDoInUkPage,
   eecYourCurrentEvisaDetailsPage: EecYourCurrentEvisaDetailsPage,
@@ -79,10 +83,46 @@ export type Pages = { [Key in keyof typeof pageClasses]: InstanceType<(typeof pa
 
 export const test = base.extend<{ pages: Pages }>({
   pages: async ({ page }, use) => {
-    const pages = Object.fromEntries(
-      Object.entries(pageClasses).map(([name, PageClass]) => [name, new PageClass(page)]),
-    ) as Pages;
-    await use(pages);
+    await use({
+      basePage: new BasePage(page),
+      eecAreYouCurrentlyInTheUkPage: new EecAreYouCurrentlyInTheUkPage(page),
+      eecAreYouCompletingThisOnBehalfOfSomeoneElsePage: new EecAreYouCompletingThisOnBehalfOfSomeoneElsePage(page),
+      eecBeforeYouReportAnErrorWithYourEVisaPage: new EecBeforeYouReportAnErrorWithYourEVisaPage(page),
+      eecCanYouAccessYourEVisaPage: new EecCanYouAccessYourEVisaPage(page),
+      eecCheckYourAnswersPage: new EecCheckYourAnswersPage(page),
+      eecDoYouGetAsylumSupportPage: new EecDoYouGetAsylumSupportPage(page),
+      eecDoYouHavePermissionToStayInTheUkAsARefugeePage: new EecDoYouHavePermissionToStayInTheUkAsARefugeePage(page),
+      eecEnterYourTravelDocumentDetailsPage: new EecEnterYourTravelDocumentDetailsPage(page),
+      eecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage: new EecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage(page),
+      eecHaveYouBookedYourTravelToTheUkPage: new EecHaveYouBookedYourTravelToTheUkPage(page),
+      eecHowManyAdultsHaveBeenApprovedToAccompanyAChildPage: new EecHowManyAdultsHaveBeenApprovedToAccompanyAChildPage(page),
+      eecHowShouldWeContactYouAboutYourEVisaPage: new EecHowShouldWeContactYouAboutYourEVisaPage(page),
+      eecMyProblemIsNotListedPage: new EecMyProblemIsNotListedPage(page),
+      eecProvideMoreDetailsAboutTheErrorWithYourEvisaPage: new EecProvideMoreDetailsAboutTheErrorWithYourEvisaPage(page),
+      eecRequestSentPage: new EecRequestSentPage(page),
+      eecShipAndPortDetailsPage: new EecShipAndPortDetailsPage(page),
+      eecTwoAdultsHaveBeenApprovedToAccompanyAChildPage: new EecTwoAdultsHaveBeenApprovedToAccompanyAChildPage(page),
+      eecWhatAreYouTryingToDoPage: new EecWhatAreYouTryingToDoPage(page),
+      eecDidYouPayForAPriorityOrSuperPriorityServicePage: new EecDidYouPayForAPriorityOrSuperPriorityServicePage(page),
+      eecWhatAreYourDetailsPage: new EecWhatAreYourDetailsPage(page),
+      eecWhatIsTheEmailAddressToSignInToYourAccountPage: new EecWhatIsTheEmailAddressToSignInToYourAccountPage(page),
+      eecWhatIsTheNameOrPassportNumbersOfAccompanyingAdultPage: new EecWhatIsTheNameOrPassportNumbersOfAccompanyingAdultPage(page),
+      eecWhatIsTheProblemWithYourEVisaPage: new EecWhatIsTheProblemWithYourEVisaPage(page),
+      eecWhatIsValidFromPage: new EecWhatIsValidFromPage(page),
+      eecWhatIsValidToPage: new EecWhatIsValidToPage(page),
+      eecWhatIsWrongWithYourPhotoPage: new EecWhatIsWrongWithYourPhotoPage(page),
+      eecWhatIsYourCorrectNamePage: new EecWhatIsYourCorrectNamePage(page),
+      eecWhatIsYourCorrectNationalityPage: new EecWhatIsYourCorrectNationalityPage(page),
+      eecWhatIsYourDateOfBirthPage: new EecWhatIsYourDateOfBirthPage(page),
+      eecWhatIsYourFutureSpouseOrCivilPartnerNamePage: new EecWhatIsYourFutureSpouseOrCivilPartnerNamePage(page),
+      eecWhatIsYourNationalInsuranceNumberPage: new EecWhatIsYourNationalInsuranceNumberPage(page),
+      eecWhatIsYourPhoneNumberToSignInToYourAccountPage: new EecWhatIsYourPhoneNumberToSignInToYourAccountPage(page),
+      eecWhatIsYourShareCodePage: new EecWhatIsYourShareCodePage(page),
+      eecWhatIsYourSponsorLicenceNumberPage: new EecWhatIsYourSponsorLicenceNumberPage(page),
+      eecWhatIsYourStatusPage: new EecWhatIsYourStatusPage(page),
+      eecWhatYouCanAndCannotDoInUkPage: new EecWhatYouCanAndCannotDoInUkPage(page),
+      eecYourCurrentEvisaDetailsPage: new EecYourCurrentEvisaDetailsPage(page),
+    });
   },
 });
 

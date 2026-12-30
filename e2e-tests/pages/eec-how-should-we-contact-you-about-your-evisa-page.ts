@@ -16,12 +16,12 @@ export class EecHowShouldWeContactYouAboutYourEVisaPage extends BasePage {
   }
 
   async enterEmail(option: string, email: string) {
-    await this.selectOption(option);
+    await this.selectCheckboxOrRadioOptionWithText(option);
     await this.type(this.emailField, email);
   }
 
   async enterUkAddress(option: string, line1: string, line2: string, town: string, country: string, postcode: string) {
-    await this.selectOption(option);
+    await this.selectCheckboxOrRadioOptionWithText(option);
     await this.type(this.addressLine1TextField, line1);
     await this.type(this.addressLine2TextField, line2);
     await this.type(this.townOrCityTextField, town);
@@ -36,6 +36,6 @@ export class EecHowShouldWeContactYouAboutYourEVisaPage extends BasePage {
       case 'uk address': await this.enterUkAddress(option, line1, line2, town, country, postcode); break;
       default: throw new Error(`Invalid contact option: ${option}`);
     }
-    await this.clickContinue();
+    await this.clickContinueButton();
   }
 }

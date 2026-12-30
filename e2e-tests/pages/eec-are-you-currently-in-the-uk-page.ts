@@ -21,6 +21,9 @@ export class EecAreYouCurrentlyInTheUkPage extends BasePage {
   }
 
   async completeAreYouCurrentlyInTheUkPage(option: string) {
-    await this.completeRadio(option, await this.expectedPageTitle());
+		await this.assertPageTitle(await this.expectedPageTitle());
+
+    await this.selectCheckboxOrRadioOptionWithText(option);
+    await this.clickContinueButton();
   }
 }

@@ -11,6 +11,6 @@ export class EecWhatIsYourCorrectNationality extends BasePage {
   }
 
   async enterCorrectNationality(value: string) {
-    await this.autocomplete(this.correctNationality, value);
+    await this.type(this.correctNationality, value);
   }
 }

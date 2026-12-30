@@ -33,12 +33,12 @@ export class EecWhatIsTheProblemWithYourEVisaPage extends BasePage {
       await this.problemNotListedOption.check();
       return;
     }
-    await this.selectOption(option);
+    await this.selectCheckboxOrRadioOptionWithText(option);
   }
 
   async selectProblemAndContinue(option: string): Promise<void> {
     await this.selectProblem(option);
-    await this.clickContinue();
+    await this.clickContinueButton();
   }
 
   async enterProblemDetails(pages: Pages, problem: string, value: string): Promise<void> {
@@ -50,7 +50,7 @@ export class EecWhatIsTheProblemWithYourEVisaPage extends BasePage {
         await pages.eecWhatIsYourDateOfBirthPage.enterCorrectDateOfBirth(value);
         break;
       case 'nationality':
-        await pages.eecWhatIsYourCorrectNationality.enterCorrectNationality(value);
+        await pages.eecWhatIsYourCorrectNationalityPage.enterCorrectNationality(value);
         break;
       case 'status':
         await pages.eecWhatIsYourStatusPage.enterImmigrationStatus(value);
@@ -74,7 +74,7 @@ export class EecWhatIsTheProblemWithYourEVisaPage extends BasePage {
         await pages.eecWhatIsYourShareCodePage.enterShareCode(value);
         break;
       case 'future spouse or civil partner name':
-        await pages.eecWhatIsYourFutureSpouseOrCivilPartnerName.enterCorrectName(value);
+        await pages.eecWhatIsYourFutureSpouseOrCivilPartnerNamePage.enterCorrectName(value);
         break;
       case 'ship and port details':
         await pages.eecShipAndPortDetailsPage.enterCorrectName(value);
@@ -86,7 +86,7 @@ export class EecWhatIsTheProblemWithYourEVisaPage extends BasePage {
         await pages.eecWhatIsYourPhoneNumberToSignInToYourAccountPage.enterPhoneNumber(value);
         break;
       case 'sponsor licence number':
-        await pages.eecWhatIsYourSponsorLicenceNumber.enterCorrectSponsorLicenceNumber(value);
+        await pages.eecWhatIsYourSponsorLicenceNumberPage.enterCorrectSponsorLicenceNumber(value);
         break;
       case "my problem isn't listed":
         await pages.eecMyProblemIsNotListedPage.enterCorrectProblemNotListed(value);
@@ -106,24 +106,24 @@ export class EecWhatIsTheProblemWithYourEVisaPage extends BasePage {
 
       await numberOfAdultsPage.assertPageTitle(await numberOfAdultsPage.expectedPageTitle());
       await numberOfAdultsPage.enterNumberOfAdults(count);
-      await numberOfAdultsPage.clickContinue();
+      await numberOfAdultsPage.clickContinueButton();
 
       if (count === '2') {
         const adultDetailsPage = pages.eecTwoAdultsHaveBeenApprovedToAccompanyAChildPage;
         await adultDetailsPage.assertPageTitle(await adultDetailsPage.expectedPageTitle());
         await adultDetailsPage.enterCorrectPassportNumbers(details);
-        await adultDetailsPage.clickContinue();
+        await adultDetailsPage.clickContinueButton();
       } else {
         const adultDetailsPage = pages.eecWhatIsTheNameOrPassportNumbersOfAccompanyingAdultPage;
         await adultDetailsPage.assertPageTitle(await adultDetailsPage.expectedPageTitle());
         await adultDetailsPage.enterCorrectAdultDetails(details);
-        await adultDetailsPage.clickContinue();
+        await adultDetailsPage.clickContinueButton();
       }
       return;
     }
 
     await this.enterProblemDetails(pages, problem, value);
-    await pages.basePage.clickContinue();
+    await pages.basePage.clickContinueButton();
   }
 
   async deselectCheckbox(option: string) {

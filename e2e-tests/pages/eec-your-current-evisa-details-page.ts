@@ -16,11 +16,11 @@ export class EecYourCurrentEvisaDetailsPage extends BasePage {
       : 'Your current eVisa details – Report an error with your eVisa';
   }
 
-  async enterYourCurrentEvisaDetails(name: string, dob: string, country: string, option: string, reference: string, allowUnlistedCountry = false) {
+  async enterYourCurrentEvisaDetails(name: string, dob: string, country: string, option: string, reference: string) {
     await this.type(this.fullNameField, name);
     await this.enterDateOrDob(dob);
-    await this.autocomplete(this.countryOfNationalityField, country, allowUnlistedCountry);
-    await this.selectOption(option);
+    await this.type(this.countryOfNationalityField, country);
+    await this.selectCheckboxOrRadioOptionWithText(option);
     switch (option.toLowerCase()) {
       case 'brp number': await this.type(this.brpNumberField, reference); break;
       case 'gwf number': await this.type(this.gwfNumberField, reference); break;
@@ -32,10 +32,10 @@ export class EecYourCurrentEvisaDetailsPage extends BasePage {
     }
   }
 
-  async completeCurrentEvisaDetailsPage(name: string, dob: string, country: string, option: string, reference: string, allowUnlistedCountry = false) {
+  async completeCurrentEvisaDetailsPage(name: string, dob: string, country: string, option: string, reference: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.enterYourCurrentEvisaDetails(name, dob, country, option, reference, allowUnlistedCountry);
-    await this.clickContinue();
+    await this.enterYourCurrentEvisaDetails(name, dob, country, option, reference);
+    await this.clickContinueButton();
   }
 
   async completeCurrentEvisaDetailsPageWithRetry(name: string, dob: string, country: string, option: string, reference: string) {

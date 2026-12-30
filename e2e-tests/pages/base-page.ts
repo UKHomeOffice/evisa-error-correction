@@ -38,22 +38,13 @@ export class BasePage {
       ])
       .analyze();
   }
-  async clickContinue(): Promise<void> {
-    await this.continueButton.click();
+
+  async click(locator: Locator): Promise<void> {
+    await locator.click();
   }
 
-  async completeRadio(option: string, title: string): Promise<void> {
-    await this.assertPageTitle(title);
-    await this.selectOption(option);
-    await this.clickContinue();
-  }
-
-  async selectOption(option: string): Promise<void> {
-    if (!option.trim()) throw new Error('Option text cannot be blank');
-    const radio = this.page.getByRole('radio', { name: option, exact: true });
-    const checkbox = this.page.getByRole('checkbox', { name: option, exact: true });
-    if (await radio.count()) await radio.check();
-    else await checkbox.check();
+  async clickContinueButton(): Promise<void> {
+    await this.click(this.continueButton);
   }
 
   async type(locator: Locator, value: string): Promise<void> {
@@ -61,61 +52,84 @@ export class BasePage {
     await locator.press('Tab');
   }
 
-  async autocomplete(locator: Locator, value: string, allowUnlisted = false): Promise<void> {
-    await locator.fill(value);
-    if (!value.trim()) {
-      await locator.press('Tab');
-      return;
+  async selectCheckboxOrRadioOptionWithText(optionText: string) {
+    if (!optionText || optionText.trim() === '') {
+      throw new Error('Checkbox or Radio option text value cannot be null or blank.');
     }
-    const escaped = value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const option = this.page.getByRole('option', { name: new RegExp(`^${escaped}$`, 'i') });
-    if (allowUnlisted) {
-      const noResults = this.page.getByRole('option', { name: 'No results found' });
-      await expect(option.or(noResults)).toBeVisible();
-      if (await noResults.isVisible()) {
-        await locator.press('Tab');
-        return;
-      }
-    }
-    await option.click();
+    await this.page.getByRole('radio', { name: optionText, exact: true })
+      .or(this.page.getByRole('checkbox', { name: optionText, exact: true })).check();
   }
 
-  convertTextToDate(value: string): string {
-    const date = new Date();
-    let years = 0;
-    let days = 0;
-    switch (value.trim().toLowerCase()) {
-      case "yesterday's date": days = -1; break;
-      case "today's date": break;
-      case "tomorrow's date": days = 1; break;
-      case 'more than one year in the future': years = 1; days = 1; break;
-      case 'more than 100 years in the future': years = 100; days = 1; break;
-      case 'more than one year in the past': years = -1; days = -1; break;
-      case 'within the last 3 years': years = -3; days = 1; break;
-      case 'more than 3 years ago': years = -3; break;
-      case 'less than 16 years ago': years = -16; days = 1; break;
-      case 'less than 18 years ago': years = -18; days = 1; break;
-      case '19 years ago': years = -20; break;
-      case 'more than 50 years ago': years = -50; days = -1; break;
-      case 'more than 100 years ago': years = -100; days = -1; break;
-      case 'more than 120 years ago': years = -120; days = -1; break;
-      case 'more than 127 years ago': years = -127; days = -1; break;
-      default: return value;
-    }
-    date.setFullYear(date.getFullYear() + years);
-    date.setDate(date.getDate() + days);
-    return [date.getDate(), date.getMonth() + 1, date.getFullYear()]
-      .map((part, index) => index < 2 ? String(part).padStart(2, '0') : String(part))
-      .join('/');
+  convertTextToDate(dateValue: string | null): string | null {
+    if (dateValue == null) return null;
+
+    const date = dateValue.trim().toLowerCase();
+    if (!date) return dateValue;
+
+    const now = new Date();
+
+    const formatDate = (d: Date): string => {
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = d.getFullYear();
+      return `${day}/${month}/${year}`;
+    };
+
+    const addDays = (d: Date, days: number) => {
+      const newDate = new Date(d);
+      newDate.setDate(newDate.getDate() + days);
+      return newDate;
+    };
+
+    const addYears = (d: Date, years: number) => {
+      const newDate = new Date(d);
+      newDate.setFullYear(newDate.getFullYear() + years);
+      return newDate;
+    };
+
+    const dateMappings: Record<string, () => Date> = {
+      "yesterday's date": () => addDays(now, -1),
+      "today's date": () => now,
+      "tomorrow's date": () => addDays(now, 1),
+      "less than 3 years ago": () => addDays(addYears(now, -3), 1),
+      "less than 16 years ago": () => addDays(addYears(now, -16), 1),
+      "less than 18 years ago": () => addDays(addYears(now, -18), 1),
+      "19 years ago": () => addYears(now, -19),
+      "more than 1 year in the future": () => addDays(addYears(now, 1), 1),
+      "more than 100 years in the future": () => addDays(addYears(now, 100), 1),
+      "more than 1 year ago": () => addDays(addYears(now, -1), -1),
+      "more than 3 years ago": () => addDays(addYears(now, -3), -1),
+      "more than 50 years ago": () => addDays(addYears(now, -50), -1),
+      "more than 100 years ago": () => addDays(addYears(now, -100), -1),
+      "more than 120 years ago": () => addDays(addYears(now, -120), -1),
+      "more than 126 years ago": () => addDays(addYears(now, -126), -1),
+    };
+
+    const dateFn = dateMappings[date];
+    return dateFn ? formatDate(dateFn()) : dateValue;
   }
 
-  async enterDateOrDob(value: string, prefix?: string, clearBlank = false): Promise<void> {
-    if (!value.trim() && !clearBlank) return;
-    const parts = value.trim() ? this.convertTextToDate(value).split('/') : ['', '', ''];
-    if (parts.length !== 3) throw new Error(`Invalid date: ${value}; expected dd/MM/yyyy`);
-    const fields = prefix
-      ? ['day', 'month', 'year'].map(part => this.page.locator(`#${prefix}-${part}`))
-      : ['Day', 'Month', 'Year'].map(part => this.page.getByLabel(part, { exact: true }));
-    for (let index = 0; index < fields.length; index++) await this.type(fields[index], parts[index]);
+  async enterDateOrDob(inputDate: string | null) {
+    if (!inputDate?.trim()) return;
+
+    const dayLocator: Locator = this.page.getByLabel('Day');
+    const monthLocator: Locator = this.page.getByLabel('Month');
+    const yearLocator: Locator = this.page.getByLabel('Year');
+
+    const formattedDate = this.convertTextToDate(inputDate);
+
+    if (!formattedDate) return;
+
+    const dateParts = formattedDate.split('/');
+
+    if (dateParts.length !== 3) {
+      throw new Error('Invalid date format. Expected format: dd/mm/yyyy');
+    }
+
+    const [dayVal, monthVal, yearVal] = dateParts;
+
+    await this.type(dayLocator, dayVal);
+    await this.type(monthLocator, monthVal);
+    await this.type(yearLocator, yearVal);
   }
 }

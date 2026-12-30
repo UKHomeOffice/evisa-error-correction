@@ -13,13 +13,13 @@ export class EecEnterYourTravelDocumentDetailsPage extends BasePage {
 
   async enterEnterYourTravelDocumentDetails(document: string, country: string, dob: string) {
     await this.type(this.documentNumberField, document);
-    await this.autocomplete(this.countryOfNationalityField, country);
+    await this.type(this.countryOfNationalityField, country);
     await this.enterDateOrDob(dob);
   }
 
   async completeEnterYourTravelDocumentDetailsPage(document: string, country: string, dob: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.enterEnterYourTravelDocumentDetails(document, country, dob);
-    await this.clickContinue();
+    await this.clickContinueButton();
   }
 }

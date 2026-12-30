@@ -14,12 +14,12 @@ export class EecWhatAreYourDetailsPage extends BasePage {
   async enterWhatAreYourDetails(name: string, email: string, support: string) {
     await this.type(this.fullNameField, name);
     await this.type(this.emailAddressField, email);
-    await this.selectOption(support);
+    await this.selectCheckboxOrRadioOptionWithText(support);
   }
 
   async completeWhatAreYourDetailsPage(name: string, email: string, support: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.enterWhatAreYourDetails(name, email, support);
-    await this.clickContinue();
+    await this.clickContinueButton();
   }
 }

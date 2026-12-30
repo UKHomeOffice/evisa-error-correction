@@ -10,6 +10,9 @@ export class EecDoYouGetAsylumSupportPage extends BasePage {
   }
 
   async completeDoYouGetAsylumSupportPage(option: string) {
-    await this.completeRadio(option, await this.expectedPageTitle());
+		await this.assertPageTitle(await this.expectedPageTitle());
+
+    await this.selectCheckboxOrRadioOptionWithText(option);
+    await this.clickContinueButton();
   }
 }

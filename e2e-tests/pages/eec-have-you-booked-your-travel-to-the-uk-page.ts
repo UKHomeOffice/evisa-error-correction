@@ -18,6 +18,6 @@ export class EecHaveYouBookedYourTravelToTheUkPage extends BasePage {
   async completeHaveYouBookedYourTravelToTheUkPage(option: string, date: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectHaveYouBookedYourTravelToTheUkOption(option, date);
-    await this.clickContinue();
+    await this.clickContinueButton();
   }
 }

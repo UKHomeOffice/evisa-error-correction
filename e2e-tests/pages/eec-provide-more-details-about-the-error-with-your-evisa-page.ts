@@ -17,6 +17,6 @@ export class EecProvideMoreDetailsAboutTheErrorWithYourEvisaPage extends BasePag
   async completeProvideMoreDetailsAboutTheErrorWithYourEvisaPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.enterProvideMoreDetailsAboutTheErrorWithYourEvisaDetails(value);
-    await this.clickContinue();
+    await this.clickContinueButton();
   }
 }
