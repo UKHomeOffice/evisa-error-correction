@@ -94,6 +94,38 @@ By following these steps, you should be able to run your application using a dev
 
 `$ yarn test:unit`
 
+### Playwright E2E reports in Drone
+
+Pull-request E2E runs publish a single-file Allure HTML report to the
+`pr-<number>-allure-report` GitHub prerelease and create or update a marked PR
+comment with its download link. This publication runs after both passing and
+failing E2E tests.
+
+The existing `nightly_e2e_tests` Drone cron runs against the environment
+configured by the `NIGHTLY_E2E_BASE_URL` secret. Configure that secret with the
+EEC environment URL, and provide the existing `SAS_HOF_EMAIL` and
+`session_secret` secrets required by the tests. The cron keeps its configured
+schedule. It records a Playwright JSON report and build-bound JSON summary,
+generates a single-file Allure report even when tests fail, and publishes the
+HTML report to the `nightly-allure-report` GitHub prerelease.
+
+Nightly Slack notifications use the existing
+`slack_sas_hof_build_notify_webhook` secret and run after either a successful or
+failed test/report step. The preview contains only the report heading, test
+title, and Playwright status. The colored attachment contains Drone build
+status, branch, environment, build link, outcome percentages and counts, and
+the published report download link. Its GIF and attachment color reflect the
+Playwright run, not the overall Drone status. Invalid or missing Playwright
+results are reported as invalid and treated as failed. The downloaded
+single-file Allure HTML report must be opened in a browser.
+
+Report publishing uses a short-lived GitHub App installation token. Configure
+the existing `hof_ukho_gh_app_id`, `hof_ukho_gh_app_pk`, and
+`hof_ukho_gh_app_install_id` secrets. The App needs **Contents: read/write** for
+releases and **Issues: read/write** for pull-request comments. The same
+publisher handles PR and nightly reports; nightly publication does not create
+a PR comment. Reports replace the previous asset for their release.
+
 ### Deployment
 
 This application is containerised and ready for deployment on Kubernetes. Refer to the `kube/` directory for Kubernetes deployment scripts.

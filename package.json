@@ -14,10 +14,14 @@
     "test:lint": "eslint . --config ./node_modules/eslint-config-hof/default.js",
     "test:unit": "jest --verbose --testPathPatterns=test/unit",
     "bddgen": "bddgen",
-    "test:e2e:ci": "bddgen && playwright test --grep EecRegression",
-    "test:e2e:headed": "bddgen && playwright test --headed",
-    "test:e2e:debug": "bddgen && playwright test --debug",
-    "test:e2e:report": "playwright show-report"
+    "allure:clear": "node -e \"require('node:fs').rmSync('allure-results', { recursive: true, force: true })\"",
+    "allure:generate": "allure generate allure-results --clean --single-file -o allure-report",
+    "allure:open": "allure open allure-report",
+    "test:e2e": "yarn allure:clear && bddgen && playwright test",
+    "test:e2e:ci": "yarn allure:clear && bddgen && playwright test --grep EecRegression",
+    "test:e2e:headed": "yarn allure:clear && bddgen && playwright test --headed",
+    "test:e2e:debug": "yarn allure:clear && bddgen && playwright test --debug",
+    "test:e2e:report": "yarn allure:generate && yarn allure:open"
   },
   "repository": {
     "type": "git",
