@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecTwoAdultsHaveBeenApprovedToAccompanyAChildPage extends BasePage {
+export class eecTwoAdultsHaveBeenApprovedToAccompanyAChildPage extends BasePage {
   readonly correctPassportNumberAdult1 = this.page.locator('#correct-passport-number-adult-1');
   readonly correctPassportNumberAdult2 = this.page.locator('#correct-passport-number-adult-2');
   async expectedPageTitle(): Promise<string> {

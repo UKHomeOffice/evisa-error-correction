@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecDidYouPayForAPriorityOrSuperPriorityServicePage extends BasePage {
+export class eecDidYouPayForAPriorityOrSuperPriorityServicePage extends BasePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

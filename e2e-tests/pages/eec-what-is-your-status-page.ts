@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsYourStatusPage extends BasePage {
+export class eecWhatIsYourStatusPage extends BasePage {
   readonly correctStatus = this.page.locator('#problem-problem-status');
   readonly immigrationStatus = this.page.locator('#problem-immigration-status');
   async expectedPageTitle(): Promise<string> {

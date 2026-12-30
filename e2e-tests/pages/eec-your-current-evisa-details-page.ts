@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecYourCurrentEvisaDetailsPage extends BasePage {
+export class eecYourCurrentEvisaDetailsPage extends BasePage {
   readonly fullNameField = this.page.locator('#requestor-full-name');
   readonly countryOfNationalityField = this.page.locator('#requestor-nationality');
   readonly brpNumberField = this.page.locator('#requestor-brp');

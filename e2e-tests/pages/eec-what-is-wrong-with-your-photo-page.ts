@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsWrongWithYourPhotoPage extends BasePage {
+export class eecWhatIsWrongWithYourPhotoPage extends BasePage {
   readonly photoField = this.page.locator('#photo');
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

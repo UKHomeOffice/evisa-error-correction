@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecBeforeYouReportAnErrorWithYourEVisaPage extends BasePage {
+export class eecBeforeYouReportAnErrorWithYourEVisaPage extends BasePage {
   readonly continueToReportAnErrorButton = this.page.getByRole('button', { name: 'Continue to report an error' });
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

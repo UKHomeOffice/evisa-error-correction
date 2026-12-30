@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecMyProblemIsNotListedPage extends BasePage {
+export class eecMyProblemIsNotListedPage extends BasePage {
   readonly problemNotListed = this.page.locator('#problem-not-listed, #problem-problem-other, #detail-other').first();
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

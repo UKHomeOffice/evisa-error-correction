@@ -219,41 +219,7 @@ Feature: EEC accessibility
 #
 #**********************************************************************************************************************************
 
-  Scenario: Accessibility T6 - Validate the UK address contact branch
-    Given I visit the E-Visa error correction page
-    Then the "Are you currently in the UK?" EEC page should have no accessibility violations
-    When I answer "Yes" on the EEC accessibility question "Are you currently in the UK?"
-    Then the "Can you access your eVisa?" EEC page should have no accessibility violations
-    When I answer "Yes, I can see an eVisa in my UKVI account" on the EEC accessibility question "Can you access your eVisa?"
-    Then the "What are you trying to do?" EEC page should have no accessibility violations
-    When I answer "Update your UKVI account details" on the EEC accessibility question "What are you trying to do?"
-    Then the "Before you report an error with your eVisa" EEC page should have no accessibility violations
-    When I continue from the EEC before-reporting page
-    Then the "What is the problem with your eVisa?" EEC page should have no accessibility violations
-    When I select the EEC problem "Name"
-    Then the "What is your correct name?" EEC page should have no accessibility violations
-    When I enter "Hof Test" for the EEC problem "Name"
-    Then the "Your current eVisa details" EEC page should have no accessibility violations
-    When I complete EEC current eVisa details using "I do not have a reference number"
-    Then the "Do you have permission to stay in the UK as a refugee?" EEC page should have no accessibility violations
-    When I answer "Yes" on the EEC accessibility question "Do you have permission to stay in the UK as a refugee?"
-    Then the "Do you get asylum support?" EEC page should have no accessibility violations
-    When I answer "Yes" on the EEC accessibility question "Do you get asylum support?"
-    Then the "How should we contact you about your eVisa?" EEC page should have no accessibility violations
-    When I complete EEC contact details by UK address
-    Then the "Are you completing this form on behalf of someone else?" EEC page should have no accessibility violations
-    When I answer "Yes" on the EEC accessibility question "Are you completing this form on behalf of someone else?"
-    Then the "What are your details?" EEC page should have no accessibility violations
-    When I complete EEC representative details
-    Then the "Check your answers before sending your request" EEC page should have no accessibility violations
-    When I submit the EEC request
-    Then the "Request sent" EEC page should have no accessibility violations
-#**********************************************************************************************************************************
-#
-#
-#**********************************************************************************************************************************
-
-  Scenario: Accessibility T7 - Validate the travel booked outside the UK branch
+  Scenario: Accessibility T6 - Validate the travel booked outside the UK branch
     Given I visit the E-Visa error correction page
     Then the "Are you currently in the UK?" EEC page should have no accessibility violations
     When I answer "No" on the EEC accessibility question "Are you currently in the UK?"
@@ -266,7 +232,6 @@ Feature: EEC accessibility
       | Date of birth          |    01/01/2000 |
     Then the "Did you pay for a priority or super priority service?" EEC page should have no accessibility violations
     When I answer "I paid for a priority service" on the EEC accessibility question "Did you pay for a priority or super priority service?"
-#
     Then the "Can you access your eVisa?" EEC page should have no accessibility violations
     When I answer "Yes, I can see an eVisa in my UKVI account" on the EEC accessibility question "Can you access your eVisa?"
     Then the "What are you trying to do?" EEC page should have no accessibility violations

@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecHowShouldWeContactYouAboutYourEVisaPage extends BasePage {
+export class eecHowShouldWeContactYouAboutYourEVisaPage extends BasePage {
   readonly emailField = this.page.locator('#requestor-email');
   readonly addressLine1TextField = this.page.locator('#requestor-address-line-1');
   readonly addressLine2TextField = this.page.locator('#requestor-address-line-2');

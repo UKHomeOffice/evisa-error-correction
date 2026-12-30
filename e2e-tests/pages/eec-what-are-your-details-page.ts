@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatAreYourDetailsPage extends BasePage {
+export class eecWhatAreYourDetailsPage extends BasePage {
   readonly fullNameField = this.page.locator('#representative-name');
   readonly emailAddressField = this.page.locator('#representative-email');
   async expectedPageTitle(): Promise<string> {

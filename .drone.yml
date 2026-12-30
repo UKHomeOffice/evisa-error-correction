@@ -316,7 +316,7 @@ steps:
       - yarn playwright install --with-deps
       - test -s /root/.dockersock/branch_url.txt || (echo "Missing deployed branch URL at /root/.dockersock/branch_url.txt" && exit 1)
       - echo "Running Playwright e2e against https://$(cat /root/.dockersock/branch_url.txt)"
-      - CI=true PLAYWRIGHT_BASE_URL="https://$(cat /root/.dockersock/branch_url.txt)" yarn test:e2e
+      - CI=true PLAYWRIGHT_BASE_URL="https://$(cat /root/.dockersock/branch_url.txt)" yarn test:e2e:ci
     when:
       branch:
         <<: *include_default_and_feature_branches
@@ -619,7 +619,7 @@ steps:
         yarn bddgen
 
         set +e
-        PLAYWRIGHT_BASE_URL="$base_url" yarn playwright test --reporter=line > "$run_output_path" 2>&1
+        PLAYWRIGHT_BASE_URL="$base_url" yarn test:e2e:ci --reporter=line > "$run_output_path" 2>&1
         playwright_exit_code=$?
         set -e
 
@@ -635,6 +635,8 @@ steps:
     pull: if-not-exists
     image: *node_image_name
     environment:
+      NIGHTLY_E2E_BASE_URL:
+        from_secret: NIGHTLY_E2E_BASE_URL
       SLACK_WEBHOOK:
         from_secret: slack_sas_hof_build_notify_webhook
     volumes:

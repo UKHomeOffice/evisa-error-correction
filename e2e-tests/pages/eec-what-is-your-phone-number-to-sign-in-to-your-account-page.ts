@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsYourPhoneNumberToSignInToYourAccountPage extends BasePage {
+export class eecWhatIsYourPhoneNumberToSignInToYourAccountPage extends BasePage {
   readonly correctPhoneNumberField = this.page.locator('#correct-signin-phone, #problem-problem-signin-phone, #detail-signin-phone, #phone-number-to-sign-in').first();
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

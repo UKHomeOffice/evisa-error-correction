@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsYourCorrectNationality extends BasePage {
+export class eecWhatIsYourCorrectNationality extends BasePage {
   readonly correctNationality = this.page.locator('#correct-nationality, #problem-problem-nationality').first();
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

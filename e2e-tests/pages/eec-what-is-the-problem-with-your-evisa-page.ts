@@ -1,7 +1,7 @@
 import { BasePage } from './base-page';
 import type { Pages } from '../fixture/fixtures';
 
-export class EecWhatIsTheProblemWithYourEVisaPage extends BasePage {
+export class eecWhatIsTheProblemWithYourEVisaPage extends BasePage {
   readonly nameField = this.page.locator('#detail-full-name');
   readonly dobField = this.page.locator('#date-of-birth');
   readonly nationalityField = this.page.locator('#detail-nationality');

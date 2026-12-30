@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatYouCanAndCannotDoInUkPage extends BasePage {
+export class eecWhatYouCanAndCannotDoInUkPage extends BasePage {
   readonly canAndCannotDoInUkField = this.page.locator('#detail-restrictions-in-uk, #problem-problem-restrictions, #problem-problem-restrictions-in-uk, #correct-restrictions-in-uk').first();
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

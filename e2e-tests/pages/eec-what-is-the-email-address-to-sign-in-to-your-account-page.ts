@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsTheEmailAddressToSignInToYourAccountPage extends BasePage {
+export class eecWhatIsTheEmailAddressToSignInToYourAccountPage extends BasePage {
   readonly emailAddressField = this.page.locator('#correct-signin-email');
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

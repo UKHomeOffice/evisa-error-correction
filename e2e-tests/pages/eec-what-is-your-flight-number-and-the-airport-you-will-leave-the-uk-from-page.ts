@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage extends BasePage {
+export class eecWhatIsYourFlightNumberAndTheAirportYouWillLeaveTheUkFromPage extends BasePage {
   readonly flightNumber = this.page.locator('#correct-flight-number');
   readonly airport = this.page.locator('#correct-airport');
 

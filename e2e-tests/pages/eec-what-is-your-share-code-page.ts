@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsYourShareCodePage extends BasePage {
+export class eecWhatIsYourShareCodePage extends BasePage {
   readonly shareCodeField = this.page.locator('#share-code, #problem-problem-share-code, #detail-share-code').first();
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

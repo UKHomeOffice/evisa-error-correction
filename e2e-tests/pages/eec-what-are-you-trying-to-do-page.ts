@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatAreYouTryingToDoPage extends BasePage {
+export class eecWhatAreYouTryingToDoPage extends BasePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

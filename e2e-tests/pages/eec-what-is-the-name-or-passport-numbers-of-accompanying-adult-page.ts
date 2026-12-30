@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsTheNameOrPassportNumbersOfAccompanyingAdultPage extends BasePage {
+export class eecWhatIsTheNameOrPassportNumbersOfAccompanyingAdultPage extends BasePage {
   readonly correctGivenNames = this.page.locator('#correct-given-names-adult-accompanying');
   readonly correctLastName = this.page.locator('#correct-last-name-adult-accompanying');
   readonly correctPassportNumber = this.page.locator('#correct-passport-number-adult-accompanying');

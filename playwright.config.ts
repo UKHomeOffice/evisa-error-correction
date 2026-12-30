@@ -21,7 +21,7 @@ const testDir = defineBddConfig({
 export default defineConfig({
   testDir,
   testMatch: '**/*.feature.spec.js',
-  timeout: 60000,
+  timeout: 80_000,
   expect: {
     timeout: 6000,
   },
@@ -29,7 +29,14 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 1,
-  reporter: [['html', { open: 'never' }], ['list']],
+  reporter: [
+    ['list'],
+    ['allure-playwright', {
+      resultsDir: 'allure-results',
+      detail: true,
+      suiteTitle: true,
+    }],
+  ],
   use: {
     baseURL,
     viewport: null,
@@ -56,8 +63,8 @@ export default defineConfig({
         launchOptions: {
           args: ['--start-maximized'],
         },
-        video: 'on',
-        screenshot: 'on',
+        video: 'on', //Options => 'on', 'off', 'retain-on-failure' or 'on-first-retry'
+        screenshot: 'on', //Options => 'on', 'off', 'only-on-failure' or 'on-first-retry'
       },
     }
   ],

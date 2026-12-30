@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsYourFutureSpouseOrCivilPartnerName extends BasePage {
+export class eecWhatIsYourFutureSpouseOrCivilPartnerName extends BasePage {
   readonly correctGivenNames = this.page.locator('#future-partner-correct-given-names');
   readonly correctLastName = this.page.locator('#future-partner-correct-last-name');
   async expectedPageTitle(): Promise<string> {

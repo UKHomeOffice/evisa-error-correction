@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecProvideMoreDetailsAboutTheErrorWithYourEvisaPage extends BasePage {
+export class eecProvideMoreDetailsAboutTheErrorWithYourEvisaPage extends BasePage {
   readonly textAreaField = this.page.locator('#describe-evisa-error');
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

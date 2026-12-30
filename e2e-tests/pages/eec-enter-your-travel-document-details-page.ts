@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecEnterYourTravelDocumentDetailsPage extends BasePage {
+export class eecEnterYourTravelDocumentDetailsPage extends BasePage {
   readonly documentNumberField = this.page.locator('#travel-doc-number');
   readonly countryOfNationalityField = this.page.locator('#travel-doc-nationality');
   async expectedPageTitle(): Promise<string> {

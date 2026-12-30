@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsYourSponsorLicenceNumber extends BasePage {
+export class eecWhatIsYourSponsorLicenceNumber extends BasePage {
   readonly correctSponsorLicenceNumber = this.page.locator('#correct-sponsor-licence-number');
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();

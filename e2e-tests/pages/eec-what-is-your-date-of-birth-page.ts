@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecWhatIsYourDateOfBirthPage extends BasePage {
+export class eecWhatIsYourDateOfBirthPage extends BasePage {
   readonly dobDay = this.page.locator('#correct-date-of-birth-day');
   readonly dobMonth = this.page.locator('#correct-date-of-birth-month');
   readonly dobYear = this.page.locator('#correct-date-of-birth-year');

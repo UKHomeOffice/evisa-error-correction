@@ -1,6 +1,6 @@
 import { BasePage } from './base-page';
 
-export class EecCheckYourAnswersPage extends BasePage {
+export class eecCheckYourAnswersPage extends BasePage {
   readonly acceptAndSendBtn = this.page.getByRole('button', { name: 'Accept and send' });
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
