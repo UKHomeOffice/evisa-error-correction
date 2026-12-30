@@ -4,7 +4,7 @@
   "description": "eVisa error correction",
   "main": "index.js",
   "engines": {
-    "node": ">=24.22.2 <25.0.0"
+    "node": ">=24.24.0 <25.0.0"
   },
   "scripts": {
     "start": "node server.js",
@@ -35,7 +35,7 @@
   "homepage": "https://github.com/UKHomeOffice/evisa-error-correction#readme",
   "dependencies": {
     "accessible-autocomplete": "^3.0.2",
-    "hof": "~24.7.1",
+    "hof": "~24.7.2",
     "notifications-node-client": "^8.5.0"
   },
   "devDependencies": {
@@ -51,5 +51,11 @@
     "jest": "^30.5.2",
     "playwright": "1.65.1",
     "playwright-bdd": "^9.2.0"
+  },
+  "resolutions": {
+    "axios": "^1.22.0",
+    "**/@jest/reporters/glob": "^14.0.6",
+    "**/jest-config/glob": "^14.0.6",
+    "**/jest-runtime/glob": "^14.0.6"
   }
 }
