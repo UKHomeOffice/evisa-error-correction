@@ -101,7 +101,7 @@ Pull-request E2E runs publish a single-file Allure HTML report to the
 comment with its download link. This publication runs after both passing and
 failing E2E tests.
 
-The existing `nightly_e2e_tests` Drone cron runs against the environment
+The existing `nightly_e2e_playwright` Drone cron runs against the environment
 configured by the `NIGHTLY_E2E_BASE_URL` secret. Configure that secret with the
 EEC environment URL, and provide the existing `SAS_HOF_EMAIL` and
 `session_secret` secrets required by the tests. The cron keeps its configured

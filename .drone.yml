@@ -689,7 +689,7 @@ steps:
           exit 1
         fi
     when:
-      cron: nightly_e2e_tests
+      cron: nightly_e2e_playwright
       event: cron
 
   - name: cron_generate_github_app_token_for_nightly_report
@@ -698,7 +698,7 @@ steps:
       <<: *github_app_token_secrets_ukho
       OUTPUT_TOKEN_FILE: /root/.dockersock/github_app_token_for_nightly_report.txt
     when:
-      cron: nightly_e2e_tests
+      cron: nightly_e2e_playwright
       event: cron
       status:
         - success
@@ -723,7 +723,7 @@ steps:
       - unset DRONE_PULL_REQUEST
       - REPORT_URL_FILE=/root/.dockersock/nightly-allure-report-url.txt bash bin/publish_e2e_test_report.sh
     when:
-      cron: nightly_e2e_tests
+      cron: nightly_e2e_playwright
       event: cron
       status:
         - success
@@ -758,7 +758,7 @@ steps:
         cat "$response_file"
         test "$http_code" = "200" || (echo "Slack webhook call failed" && exit 1)
     when:
-      cron: nightly_e2e_tests
+      cron: nightly_e2e_playwright
       event: cron
       status:
         - success
