@@ -85,7 +85,7 @@ accessibility_tests: &accessibility_tests
 
 acceptance_tests: &acceptance_tests
   pull: if-not-exists
-  image: mcr.microsoft.com/playwright:v1.62.1-noble
+  image: mcr.microsoft.com/playwright:v1.65.1-noble
 
 github_app_token_step: &github_app_token_step
   pull: if-not-exists
@@ -297,9 +297,8 @@ steps:
 
   - name: e2e_tests
     pull: if-not-exists
-    image: mcr.microsoft.com/playwright:v1.62.1-noble
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
     environment:
-      NOTIFY_STUB: stub
       SAS_HOF_EMAIL:
         from_secret: SAS_HOF_EMAIL
       SESSION_SECRET:
@@ -314,9 +313,26 @@ steps:
       - node --version
       - yarn install --frozen-lockfile
       - yarn playwright install --with-deps
+      - apt-get update && apt-get install -y --no-install-recommends default-jre-headless
       - test -s /root/.dockersock/branch_url.txt || (echo "Missing deployed branch URL at /root/.dockersock/branch_url.txt" && exit 1)
       - echo "Running Playwright e2e against https://$(cat /root/.dockersock/branch_url.txt)"
-      - CI=true PLAYWRIGHT_BASE_URL="https://$(cat /root/.dockersock/branch_url.txt)" yarn test:e2e
+      - |
+        set +e
+        CI=true PLAYWRIGHT_BASE_URL="https://$(cat /root/.dockersock/branch_url.txt)" yarn test:e2e:ci
+        playwright_exit_code=$?
+
+        allure_exit_code=0
+        if [ -d allure-results ] && find allure-results -name '*-result.json' -print -quit | grep -q .; then
+          yarn allure:generate
+          allure_exit_code=$?
+        else
+          echo "No Allure results were produced; report cannot be generated." >&2
+          allure_exit_code=1
+        fi
+        if [ "$playwright_exit_code" -ne 0 ]; then
+          exit "$playwright_exit_code"
+        fi
+        exit "$allure_exit_code"
     when:
       branch:
         <<: *include_default_and_feature_branches
@@ -346,14 +362,14 @@ steps:
       - name: dockersock
         path: /root/.dockersock
     commands:
-      - apk add --no-cache bash curl jq zip
+      - apk add --no-cache bash curl jq
       - test -n "$DRONE_PULL_REQUEST" || (echo "Missing DRONE_PULL_REQUEST. This step only supports pull_request builds." && exit 1)
       - export DRONE_REPO="$${DRONE_REPO:-$GIT_REPO}"
       - test -n "$DRONE_REPO" || (echo "Missing repository slug (DRONE_REPO/GIT_REPO)." && exit 1)
       - test -s /root/.dockersock/github_app_token_for_e2e_report.txt || (echo "Missing GitHub App token file from generate_github_app_token_for_e2e_report step." && exit 1)
       - export GITHUB_APP_TOKEN="$(cat /root/.dockersock/github_app_token_for_e2e_report.txt)"
+      - trap 'rm -f /root/.dockersock/github_app_token_for_e2e_report.txt' EXIT
       - bash bin/publish_e2e_test_report.sh
-      - rm -f /root/.dockersock/github_app_token_for_e2e_report.txt
     when:
       branch:
         <<: *include_default_and_feature_branches
@@ -584,54 +600,154 @@ steps:
 
   - name: cron_nightly_e2e_tests
     pull: if-not-exists
-    image: mcr.microsoft.com/playwright:v1.62.1-noble
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
     environment:
-      NOTIFY_STUB: stub
       SAS_HOF_EMAIL:
         from_secret: SAS_HOF_EMAIL
+      NIGHTLY_E2E_BASE_URL:
+        from_secret: NIGHTLY_E2E_BASE_URL
       SESSION_SECRET:
         from_secret: session_secret
     volumes:
       - name: dockersock
         path: /root/.dockersock
     commands:
+      - rm -f /root/.dockersock/nightly-playwright-run-output.txt /root/.dockersock/nightly-playwright-report.json /root/.dockersock/nightly-playwright-summary.txt /root/.dockersock/nightly-playwright-summary.json /root/.dockersock/nightly-playwright-exit-code.txt /root/.dockersock/nightly-allure-report-url.txt
+      - rm -rf allure-results allure-report
       - npm install -g n
       - n 24.24.0
       - hash -r
       - node --version
       - yarn install --frozen-lockfile
       - yarn playwright install --with-deps
-      - echo "Running nightly Playwright e2e against https://$${APP_NAME}.uat.sas-notprod.homeoffice.gov.uk"
-      - CI=true PLAYWRIGHT_BASE_URL="https://$${APP_NAME}.uat.sas-notprod.homeoffice.gov.uk" yarn test:e2e > /root/.dockersock/nightly_playwright_output.txt 2>&1; test_exit=$?; cat /root/.dockersock/nightly_playwright_output.txt; exit $test_exit
+      - apt-get update && apt-get install -y --no-install-recommends default-jre-headless
+      - |
+        test -n "$NIGHTLY_E2E_BASE_URL" || (echo "Missing NIGHTLY_E2E_BASE_URL environment value." && exit 1)
+
+        case "$NIGHTLY_E2E_BASE_URL" in
+          http://*|https://*) base_url="$NIGHTLY_E2E_BASE_URL" ;;
+          *) base_url="https://$NIGHTLY_E2E_BASE_URL" ;;
+        esac
+        echo "Using PLAYWRIGHT_BASE_URL=$base_url"
+
+        set +e
+        run_output_path="/root/.dockersock/nightly-playwright-run-output.txt"
+        json_output_path="/root/.dockersock/nightly-playwright-report.json"
+        summary_output_path="/root/.dockersock/nightly-playwright-summary.txt"
+        summary_json_path="/root/.dockersock/nightly-playwright-summary.json"
+        exit_code_path="/root/.dockersock/nightly-playwright-exit-code.txt"
+
+        status_write_exit_code=0
+        CI=true PLAYWRIGHT_BASE_URL="$base_url" PLAYWRIGHT_JSON_OUTPUT_NAME="$json_output_path" \
+          yarn test:e2e:ci > "$run_output_path" 2>&1
+        playwright_exit_code=$?
+        printf '%s:%s\n' "$DRONE_BUILD_NUMBER" "$playwright_exit_code" > "$exit_code_path" || status_write_exit_code=$?
+
+        if [ -s "$run_output_path" ]; then
+          tail -n 60 "$run_output_path"
+        fi
+        node bin/summarise_playwright_report.js \
+          "$json_output_path" "$summary_output_path" "$playwright_exit_code" \
+          "$summary_json_path" "$DRONE_BUILD_NUMBER"
+        summary_exit_code=$?
+
+        allure_exit_code=0
+        if [ -d allure-results ] && find allure-results -name '*-result.json' -print -quit | grep -q .; then
+          yarn allure:generate
+          allure_exit_code=$?
+        else
+          echo "No Allure results were produced; report cannot be generated." >&2
+          allure_exit_code=1
+        fi
+        if [ "$allure_exit_code" -ne 0 ]; then
+          echo "Allure report generation failed." >&2
+        fi
+
+        set -e
+        if [ "$playwright_exit_code" -ne 0 ]; then
+          exit "$playwright_exit_code"
+        fi
+        if [ "$status_write_exit_code" -ne 0 ] ||
+          [ "$summary_exit_code" -ne 0 ] || [ "$allure_exit_code" -ne 0 ]; then
+          exit 1
+        fi
     when:
-      cron: nightly_e2e_tests
+      cron: nightly_e2e_playwright
       event: cron
 
-  - name: cron_notify_slack_nightly_e2e
-    pull: if-not-exists
-    image: *node_image_name
+  - name: cron_generate_github_app_token_for_nightly_report
+    <<: *github_app_token_step
     environment:
-      SLACK_WEBHOOK:
-        from_secret: slack_sas_hof_build_notify_webhook
-    volumes:
-      - name: dockersock
-        path: /root/.dockersock
-    commands:
-      - apk add --no-cache curl
-      - node bin/summarise_playwright_report.js /root/.dockersock/nightly_playwright_output.txt /root/.dockersock/nightly_playwright_summary.txt
-      - cat /root/.dockersock/nightly_playwright_summary.txt
-      - test -n "$SLACK_WEBHOOK" || (echo "Missing SLACK_WEBHOOK secret." && exit 1)
-      - node -e 'const fs=require("fs"); const text=fs.readFileSync("/root/.dockersock/nightly_playwright_summary.txt", "utf8"); process.stdout.write(JSON.stringify({text}))' > /root/.dockersock/nightly_playwright_slack_payload.json
-      - >-
-        curl -sS -X POST -H 'Content-type: application/json' --data @/root/.dockersock/nightly_playwright_slack_payload.json "$SLACK_WEBHOOK"
+      <<: *github_app_token_secrets_ukho
+      OUTPUT_TOKEN_FILE: /root/.dockersock/github_app_token_for_nightly_report.txt
     when:
-      cron: nightly_e2e_tests
+      cron: nightly_e2e_playwright
       event: cron
       status:
         - success
         - failure
     depends_on:
       - cron_nightly_e2e_tests
+
+  - name: cron_publish_nightly_allure_report
+    pull: if-not-exists
+    image: alpine:3.21
+    volumes:
+      - name: dockersock
+        path: /root/.dockersock
+    commands:
+      - apk add --no-cache bash curl jq
+      - rm -f /root/.dockersock/nightly-allure-report-url.txt
+      - export DRONE_REPO="$${DRONE_REPO:-$GIT_REPO}"
+      - test -n "$DRONE_REPO" || (echo "Missing repository slug (DRONE_REPO/GIT_REPO)." && exit 1)
+      - test -s /root/.dockersock/github_app_token_for_nightly_report.txt || (echo "Missing GitHub App token file from cron_generate_github_app_token_for_nightly_report step." && exit 1)
+      - export GITHUB_APP_TOKEN="$(cat /root/.dockersock/github_app_token_for_nightly_report.txt)"
+      - trap 'rm -f /root/.dockersock/github_app_token_for_nightly_report.txt' EXIT
+      - unset DRONE_PULL_REQUEST
+      - REPORT_URL_FILE=/root/.dockersock/nightly-allure-report-url.txt bash bin/publish_e2e_test_report.sh
+    when:
+      cron: nightly_e2e_playwright
+      event: cron
+      status:
+        - success
+        - failure
+    depends_on:
+      - cron_generate_github_app_token_for_nightly_report
+
+  - name: cron_notify_slack_nightly_e2e
+    pull: if-not-exists
+    image: *node_image_name
+    environment:
+      NIGHTLY_E2E_BASE_URL:
+        from_secret: NIGHTLY_E2E_BASE_URL
+      SLACK_WEBHOOK:
+        from_secret: slack_sas_hof_e2e_tests_webhook
+    volumes:
+      - name: dockersock
+        path: /root/.dockersock
+    commands:
+      - apk add --no-cache curl
+      - test -n "$SLACK_WEBHOOK" || (echo "Missing slack_sas_hof_e2e_tests_webhook secret." && exit 1)
+      - node bin/summarise_playwright_report.js --slack-payload /root/.dockersock/nightly-playwright-summary.json /root/.dockersock/nightly-playwright-exit-code.txt /root/.dockersock/nightly-allure-report-url.txt /root/.dockersock/nightly-playwright-slack-payload.json
+      - |
+        response_file="$(mktemp)"
+        trap 'rm -f "$response_file"' EXIT
+        http_code="$(curl -sS -o "$response_file" -w "%{http_code}" \
+          -X POST \
+          -H "Content-type: application/json" \
+          --data @/root/.dockersock/nightly-playwright-slack-payload.json \
+          "$SLACK_WEBHOOK")"
+        echo "Slack webhook HTTP status: $http_code"
+        cat "$response_file"
+        test "$http_code" = "200" || (echo "Slack webhook call failed" && exit 1)
+    when:
+      cron: nightly_e2e_playwright
+      event: cron
+      status:
+        - success
+        - failure
+    depends_on:
+      - cron_publish_nightly_allure_report
 
   # Slack notification upon a CRON job fail
   - name: cron_notify_slack_tear_down_pr_envs
